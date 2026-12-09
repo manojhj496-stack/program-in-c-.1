@@ -1,43 +1,42 @@
+
 #include <stdio.h>
 
 int main()
 {
-    int n, i, j, temp;
+    int m1, m2, m3, m4, m5;
+    float marks;
 
-    printf("Enter number of students: ");
-    scanf("%d", &n);
+    // Input marks
+    printf("Enter 5 subject marks: ");
+    scanf("%d %d %d %d %d", &m1, &m2, &m3, &m4, &m5);
 
-    int scores[n];
-
-
-    printf("Enter the scores of %d students:\n", n);
-
-    for (i = 0; i < n; i++)
+    // Validate input
+    if (m1 < 0 || m1 > 100 ||
+        m2 < 0 || m2 > 100 ||
+        m3 < 0 || m3 > 100 ||
+        m4 < 0 || m4 > 100 ||
+        m5 < 0 || m5 > 100)
     {
-        scanf("%d", &scores[i]);
+        printf("Invalid marks! Enter marks between 0 and 100.\n");
+        return 0;
     }
 
+    // Calculate average marks
+    marks = (m1 + m2 + m3 + m4 + m5) / 5.0;
 
-    for (i = 0; i < n - 1; i++)
+    printf("Average Marks: %.2f\n", marks);
+
+    // Grade calculation
+    if (marks >= 90)
     {
-        for (j = 0; j < n - i - 1; j++)
-        {
-            if (scores[j] < scores[j + 1])
-            {
-                temp = scores[j];
-                scores[j] = scores[j + 1];
-                scores[j + 1] = temp;
-            }
-        }
+        printf("Grade: A\n");
     }
-
-
-    printf("\nScores in Descending Order:\n");
-
-    for (i = 0; i < n; i++)
+    else if (marks >= 75)
     {
-        printf("%d ", scores[i]);
+        printf("Grade: B\n");
     }
-
-    return 0;
-}
+    else if (marks >= 60)
+    {
+        printf("Grade: C\n");
+        return 0;
+    }
